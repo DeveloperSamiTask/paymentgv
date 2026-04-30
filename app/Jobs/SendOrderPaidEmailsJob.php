@@ -39,12 +39,20 @@ class SendOrderPaidEmailsJob implements ShouldQueue, ShouldBeUnique
 
     public function handle(): void
     {
+        Log::info('Iniciando procesamiento del job de correo de pedido pagado.', [
+            'order_id' => $this->orderId,
+            'cart_id' => $this->cartId,
+            'client_id' => $this->clientId,
+            'queue' => $this->queue,
+            'connection' => config('queue.default'),
+        ]);
+
         $order = Order::query()
             ->with(['details.ticket'])
             ->find($this->orderId);
 
         $cart = Cart::query()
-            ->with(['details'])
+            ->with(['details.ticket'])
             ->find($this->cartId);
 
         $client = $this->clientId ? Cliente::query()->find($this->clientId) : null;
@@ -79,5 +87,14 @@ class SendOrderPaidEmailsJob implements ShouldQueue, ShouldBeUnique
         Mail::to($email)
             ->bcc($bcc)
             ->send(new OrderPaidSummaryMail($order, $cart, $client));
+
+        Log::info('El job de correo de pedido pagado finalizo correctamente.', [
+            'order_id' => $this->orderId,
+            'cart_id' => $this->cartId,
+            'client_id' => $this->clientId,
+            'email' => $email,
+            'bcc' => $bcc,
+            'mailer' => config('mail.default'),
+        ]);
     }
 }

@@ -179,6 +179,7 @@ class VisanetTestController extends Controller
             'processedCart' => $processingResult['cart'] ?? null,
             'processingStatus' => $processingResult['status'] ?? null,
             'emailsQueued' => $processingResult['emails_queued'] ?? false,
+            'emailStatus' => $processingResult['email_status'] ?? null,
             'bridgeQuery' => [
                 'ts' => $request->query('ts'),
                 'sig' => $request->query('sig'),

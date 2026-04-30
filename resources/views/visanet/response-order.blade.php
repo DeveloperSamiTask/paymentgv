@@ -158,9 +158,17 @@
                     <div class="alert alert-info">
                         El correo de confirmacion fue enviado a la cola de trabajo.
                     </div>
+                @elseif ($processingStatus === 'existing' || $emailStatus === 'skipped_existing_cart')
+                    <div class="alert alert-secondary">
+                        Este pedido ya habia sido procesado antes, por eso no se volvio a encolar el correo de confirmacion.
+                    </div>
                 @endif
 
-                <p>En breve le enviaremos un mail de confirmacion del pedido.</p>
+                @if ($emailsQueued)
+                    <p>En breve le enviaremos un mail de confirmacion del pedido.</p>
+                @elseif ($processingStatus === 'existing' || $emailStatus === 'skipped_existing_cart')
+                    <p>Este resultado corresponde a un pedido ya procesado, por lo que no se genero un nuevo envio de correo.</p>
+                @endif
                 <p>Para mayor seguridad, puede guardar esta informacion haciendo click en el boton <a href="#" id="onclick">Imprimir.</a></p>
                 <label>
                     <a href="https://lagranjavilla.com/tienda/terminos_condiciones.pdf" target="_blank">Terminos y condiciones</a>

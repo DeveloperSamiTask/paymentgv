@@ -23,11 +23,20 @@ class ContenidoService
             ->first();
 
         if ($existingCart) {
+            Log::info('Se omitio el encolado del correo porque el pedido ya habia sido procesado.', [
+                'order_id' => (int) $order->intCartId,
+                'existing_cart_id' => (int) $existingCart->intCartId,
+                'client_id' => (int) $order->intClienteId,
+                'reservation_code' => $order->varCartCreserva,
+            ]);
+
             $this->logOutcome($order, 'Pago aprobado reutilizado', (string) $existingCart->intCartId, $authorization);
 
             return [
                 'status' => 'existing',
                 'cart' => $existingCart,
+                'emails_queued' => false,
+                'email_status' => 'skipped_existing_cart',
             ];
         }
 
@@ -85,11 +94,20 @@ class ContenidoService
             $client?->cClieCode ? (int) $client->cClieCode : null
         );
 
+        Log::info('Se encolo el job de correo de confirmacion del pedido.', [
+            'order_id' => (int) $order->intCartId,
+            'cart_id' => (int) $cart->intCartId,
+            'client_id' => $client?->cClieCode ? (int) $client->cClieCode : null,
+            'queue_connection' => config('queue.default'),
+            'queue_name' => 'payments',
+        ]);
+
         return [
             'status' => 'created',
             'cart' => $cart,
             'client' => $client,
             'emails_queued' => true,
+            'email_status' => 'queued',
         ];
     }
 
