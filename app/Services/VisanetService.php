@@ -2,8 +2,10 @@
 
 namespace App\Services;
 
+use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use RuntimeException;
 
 class VisaNetService
 {
@@ -27,14 +29,14 @@ class VisaNetService
   public function generateToken()
   {
     try {
-      $response = Http::withHeaders([
+      $response = $this->request()->withHeaders([
         'Authorization' => 'Basic ' . base64_encode($this->user . ":" . $this->password),
       ])->post($this->urlSecurity);
 
       if ($response->successful()) {
-        return $response->body();
+        return trim((string) $response->body(), "\" \r\n\t");
       } else {
-        throw new \Exception('Error al generar el token: ' . $response->body());
+        throw new RuntimeException('Error al generar el token: ' . $response->body());
       }
     } catch (\Exception $e) {
       Log::error($e->getMessage());
@@ -87,13 +89,20 @@ class VisaNetService
 
   protected function postRequest($url, $postData, $token)
   {
-    $response = Http::withHeaders([
+    $response = $this->request()->withHeaders([
       'Authorization' => $token,
       'Content-Type' => 'application/json',
     ])->post($url, $postData);
 
     // Decodifica la respuesta JSON en un array asociativo
     return $response->json(); // `json()` decodifica automáticamente la respuesta JSON
+  }
+
+  protected function request(): PendingRequest
+  {
+    return Http::timeout(20)
+      ->retry(2, 300)
+      ->acceptJson();
   }
 
   public function generatePurchaseNumber()
