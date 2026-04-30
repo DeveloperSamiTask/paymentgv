@@ -189,7 +189,7 @@
     <div class="container">
         <div class="row">
             <div class="col text-center">
-                <a href="{{ route('visanet.order.checkout', ['orderId' => $order->intCartId, 'ts' => $bridgeQuery['ts'], 'sig' => $bridgeQuery['sig']]) }}" class="btn btn-warning color">
+                <a href="lagranjavilla.com" class="btn btn-warning color">
                     {{ $approved ? 'Finalizar' : 'Regresar' }}
                 </a>
             </div>
