@@ -1,122 +1,81 @@
-<!DOCTYPE html>
-<html lang="es">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>Ticket {{ $detail['detail_id'] }}</title>
-    <style>
-        body {
-            font-family: DejaVu Sans, Arial, sans-serif;
-            color: #162018;
-            font-size: 12px;
-            margin: 18px;
-        }
-        .card {
-            border: 1px solid #c9d6c8;
-            border-radius: 12px;
-            padding: 18px;
-        }
-        .title {
-            color: #0e7205;
-            font-size: 24px;
-            margin: 0 0 12px;
-        }
-        .subtitle {
-            font-size: 16px;
-            margin: 0 0 18px;
-        }
-        .meta-table,
-        .terms-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        .meta-table td,
-        .terms-table td {
-            border: 1px solid #d7e2d4;
-            padding: 8px;
-            vertical-align: top;
-        }
-        .label {
-            width: 28%;
-            font-weight: bold;
-            background: #f4f8f0;
-        }
-        .terms {
-            margin-top: 18px;
-        }
-    </style>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
 </head>
 <body>
-    <div class="card">
-        <h1 class="title">La Granja Villa</h1>
-        <p class="subtitle">Ticket de entrada</p>
+<style>
+    @import url(https://fonts.googleapis.com/css?family=Open+Sans);
 
-        <table class="meta-table">
+    body {
+        font-family: 'Open Sans', Arial, sans-serif;
+        font-size: 10px;
+    }
+
+    h4, h3, h2 {
+        margin: 0px;
+    }
+
+    p {
+        margin: 0px;
+        font-size: 12px;
+    }
+
+    .cuadro {
+        width: 700px;
+        margin: 0px auto;
+        border: 2px solid #001206;
+    }
+
+    .redondo {
+        border-radius: 10px 10px 10px 10px;
+        -moz-border-radius: 10px 10px 10px 10px;
+        -webkit-border-radius: 10px 10px 10px 10px;
+    }
+
+    .main-head {
+        background: #fce803;
+        border-radius: 10px 10px 0px 0px;
+        -moz-border-radius: 10px 10px 0px 0px;
+        -webkit-border-radius: 10px 10px 0px 0px;
+        border-bottom: 2px solid #001206;
+    }
+
+    .main-body {
+        padding: 10px;
+    }
+</style>
+<div class="cuadro redondo">
+    <div class="main-head" align="center"><br>
+        <h1 style="font-size:22px;"><strong>LA GRANJA VILLA Y SU MUNDO MAGICO</strong></h1>
+        <h3><strong>TICKET DE INGRESO</strong></h3><br>
+    </div>
+    <div class="main-body">
+        <table width="100%">
             <tr>
-                <td class="label">Ticket</td>
-                <td>{{ $detail['detail_id'] }}</td>
-            </tr>
-            <tr>
-                <td class="label">Pedido</td>
-                <td>{{ $cart->intCartId }}</td>
-            </tr>
-            <tr>
-                <td class="label">Reserva</td>
-                <td>{{ $cart->varCartCreserva }}</td>
-            </tr>
-            <tr>
-                <td class="label">Sede</td>
-                <td>{{ $venueLabel }}</td>
-            </tr>
-            <tr>
-                <td class="label">Comprador</td>
-                <td>{{ $customerName }}</td>
-            </tr>
-            <tr>
-                <td class="label">Beneficiario</td>
-                <td>
-                    {{ $detail['beneficiary'] }}
-                    @if ($detail['dni'])
-                        <br>DNI: {{ $detail['dni'] }}
-                    @endif
+                <td width="32%" valign="top">
+                    <h3>APELLIDOS Y NOMBRES</h3><p>{{ strtoupper($detail['beneficiary']) }}</p><br>
+                    <h3>DISPOSITIVO</h3><p>{{ $detail['device'] }}</p><br>
+                    <h3>COMPRADOR</h3><p>{{ strtoupper($customerName) }}</p><br>
+                    <h3>PRECIO</h3><p>S/. {{ $detail['price'] }}</p>
                 </td>
-            </tr>
-            <tr>
-                <td class="label">Entrada</td>
-                <td>
-                    {{ $detail['ticket_title'] }}
-                    @if ($detail['ticket_name'])
-                        <br>{{ $detail['ticket_name'] }}
-                    @endif
+                <td width="25%" valign="top">
+                    <h3>TIPO</h3><p>{{ $detail['ticket_title'] }}</p><br>
+                    <h3>TURNO</h3><p>{{ $detail['shift'] }}</p><br>
+                    <h3>NRO TICKET</h3><p>{{ $detail['detail_id'] }}</p><br>
+                    <h3>SEDE</h3><p>{{ strtoupper($venueLabel) }}</p>
                 </td>
-            </tr>
-            <tr>
-                <td class="label">Fecha de visita</td>
-                <td>{{ $detail['visit_date'] }}</td>
-            </tr>
-            <tr>
-                <td class="label">Dispositivo</td>
-                <td>{{ $detail['device'] }}</td>
-            </tr>
-            <tr>
-                <td class="label">Turno</td>
-                <td>{{ $detail['shift'] }}</td>
-            </tr>
-            <tr>
-                <td class="label">Importe</td>
-                <td>S/. {{ $detail['price'] }}</td>
+                <td width="43%" align="right">
+                    <img src="http://generator.barcodetools.com/barcode.png?gen=3&data={{ $detail['detail_id'] }}&col=4&row=8&bcolor=FFFFFF&fcolor=000000&y2x=4.0&xdim=2&w=180&h=180&cmode=0&ecl=9&cpdf=0&angle=0&quiet=1&alignh=1&alignv=1">
+                    <br><br>
+                    <h3>FECHA ENTRADA</h3><p>{{ $detail['visit_date'] }}</p>
+                </td>
             </tr>
         </table>
-
-        <div class="terms">
-            <table class="terms-table">
-                <tr>
-                    <td>
-                        <strong>Terminos de ingreso</strong>
-                        <div style="margin-top: 8px;">{!! $detail['terms_html'] !!}</div>
-                    </td>
-                </tr>
-            </table>
-        </div>
     </div>
+</div>
+<br/><br/>
+<div>
+    {!! $detail['terms_html'] !!}
+</div>
 </body>
 </html>

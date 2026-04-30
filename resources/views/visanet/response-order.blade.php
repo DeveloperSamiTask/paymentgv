@@ -192,7 +192,7 @@
                 <a href="lagranjavilla.com" class="btn btn-warning color">
                     {{ $approved ? 'Finalizar' : 'Regresar' }}
                 </a>
-            </div>
+            </div>  
         </div>
     </div>
 
