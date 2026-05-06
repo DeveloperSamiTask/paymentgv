@@ -29,9 +29,12 @@ class VisaNetService
   public function generateToken()
   {
     try {
-      $response = $this->request()->withHeaders([
-        'Authorization' => 'Basic ' . base64_encode($this->user . ":" . $this->password),
-      ])->post($this->urlSecurity);
+      $response = Http::timeout(20)
+        ->retry(2, 300)
+        ->withHeaders([
+          'Authorization' => 'Basic ' . base64_encode($this->user . ":" . $this->password),
+          'Content-Type'  => 'application/json',
+        ])->post($this->urlSecurity);
 
       if ($response->successful()) {
         return trim((string) $response->body(), "\" \r\n\t");

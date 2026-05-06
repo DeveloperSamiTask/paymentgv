@@ -65,7 +65,12 @@
                     <h3>SEDE</h3><p>{{ strtoupper($venueLabel) }}</p>
                 </td>
                 <td width="43%" align="right">
-                    <img src="http://generator.barcodetools.com/barcode.png?gen=3&data={{ $detail['detail_id'] }}&col=4&row=8&bcolor=FFFFFF&fcolor=000000&y2x=4.0&xdim=2&w=180&h=180&cmode=0&ecl=9&cpdf=0&angle=0&quiet=1&alignh=1&alignv=1">
+                    <img src="data:image/png;base64,{{ base64_encode(
+                        QrCode::format('png')
+                            ->size(180)
+                            ->margin(1)
+                            ->generate($detail['detail_id'])
+                    ) }}">
                     <br><br>
                     <h3>FECHA ENTRADA</h3><p>{{ $detail['visit_date'] }}</p>
                 </td>

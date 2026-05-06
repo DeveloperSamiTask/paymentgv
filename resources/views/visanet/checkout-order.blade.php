@@ -90,7 +90,7 @@
             <div class="row">
                 <div class="form-group col-md-12">
                     <div class="alert alert-soft">
-                        Marca la casilla para habilitar el checkout. Esta pantalla ya usa la orden real enviada por `idorder`.
+                        Marca la casilla para habilitar el checkout.
                     </div>
                     <div class="mb-3">
                         <input type="checkbox" name="ckbTerms" id="ckbTerms">

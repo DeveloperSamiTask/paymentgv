@@ -25,8 +25,7 @@ class OrderPaidSummaryMail extends Mailable
         public Order $order,
         public Cart $cart,
         public ?Cliente $client
-    ) {
-    }
+    ) {}
 
     public function envelope(): Envelope
     {
@@ -54,9 +53,9 @@ class OrderPaidSummaryMail extends Mailable
     public function attachments(): array
     {
         return collect($this->detailRows())
-            ->filter(fn (array $detail) => $detail['is_ticket'])
-            ->map(fn (array $detail) => Attachment::fromData(
-                fn () => $this->ticketPdf($detail),
+            ->filter(fn(array $detail) => $detail['is_ticket'])
+            ->map(fn(array $detail) => Attachment::fromData(
+                fn() => $this->ticketPdf($detail),
                 $this->ticketFilename($detail)
             )->withMime('application/pdf'))
             ->values()
@@ -74,7 +73,9 @@ class OrderPaidSummaryMail extends Mailable
 
     protected function ticketPdf(array $detail): string
     {
-        return Pdf::loadView('pdfs.ticket', [
+        return Pdf::setOption([
+            'isRemoteEnabled' => true
+        ])->loadView('pdfs.ticket', [
             'order' => $this->order,
             'cart' => $this->cart,
             'client' => $this->client,
