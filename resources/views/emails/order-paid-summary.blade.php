@@ -11,8 +11,16 @@
 
         {{-- Header --}}
         <div style="background:#0e7205; padding:28px 32px; text-align:center;">
-            <h1 style="margin:0; color:#fce803; font-size:22px; letter-spacing:1px;">🌿 LA GRANJA VILLA</h1>
-            <p style="margin:6px 0 0; color:#c8f0c0; font-size:13px; text-transform:uppercase; letter-spacing:1px;">Confirmación de Compra</p>
+
+            <img
+                src="https://lagranjavilla.com/img/logo.png"
+                alt="La Granja Villa"
+                style="max-width:180px; width:100%; height:auto; display:block; margin:0 auto 12px;"
+            >
+
+            <p style="margin:0; color:#c8f0c0; font-size:13px; text-transform:uppercase; letter-spacing:1px;">
+                Confirmación de Compra
+            </p>
         </div>
 
         {{-- Saludo --}}
