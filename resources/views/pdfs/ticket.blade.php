@@ -1,13 +1,15 @@
+@php
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
+@endphp
 <html>
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
 </head>
 <body>
 <style>
-    @import url(https://fonts.googleapis.com/css?family=Open+Sans);
 
     body {
-        font-family: 'Open Sans', Arial, sans-serif;
+        font-family:  Arial, sans-serif;
         font-size: 10px;
     }
 
@@ -19,7 +21,10 @@
         margin: 0px;
         font-size: 12px;
     }
-
+    .terms {
+    font-size: 6.5px;
+    line-height: 1.05;
+}
     .cuadro {
         width: 700px;
         margin: 0px auto;
@@ -65,12 +70,17 @@
                     <h3>SEDE</h3><p>{{ strtoupper($venueLabel) }}</p>
                 </td>
                 <td width="43%" align="right">
-                    <img src="data:image/png;base64,{{ base64_encode(
-                        QrCode::format('png')
-                            ->size(180)
-                            ->margin(1)
-                            ->generate($detail['detail_id'])
-                    ) }}">
+                @php
+                $qr = base64_encode(
+                    QrCode::format('png')
+                        ->size(180)
+                        ->margin(1)
+                        ->errorCorrection('H')
+                        ->generate($detail['detail_id'])
+                );
+                @endphp
+
+                <img src="data:image/png;base64, {{ $qr }}">
                     <br><br>
                     <h3>FECHA ENTRADA</h3><p>{{ $detail['visit_date'] }}</p>
                 </td>
@@ -79,7 +89,7 @@
     </div>
 </div>
 <br/><br/>
-<div>
+<div class="terms">
     {!! $detail['terms_html'] !!}
 </div>
 </body>
