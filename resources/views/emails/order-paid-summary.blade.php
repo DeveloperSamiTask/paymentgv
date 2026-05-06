@@ -15,7 +15,7 @@
             <img
                 src="https://lagranjavilla.com/img/logo.png"
                 alt="La Granja Villa"
-                style="max-width:180px; width:100%; height:auto; display:block; margin:0 auto 12px;"
+                style="height:auto; display:block; margin:0 auto 12px;"
             >
 
             <p style="margin:0; color:#c8f0c0; font-size:13px; text-transform:uppercase; letter-spacing:1px;">
