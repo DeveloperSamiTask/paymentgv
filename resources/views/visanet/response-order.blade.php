@@ -155,16 +155,6 @@
                 @endif
 
                 @if ($emailsQueued)
-                    <div class="alert alert-info">
-                        El correo de confirmacion fue enviado a la cola de trabajo.
-                    </div>
-                @elseif ($processingStatus === 'existing' || $emailStatus === 'skipped_existing_cart')
-                    <div class="alert alert-secondary">
-                        Este pedido ya habia sido procesado antes, por eso no se volvio a encolar el correo de confirmacion.
-                    </div>
-                @endif
-
-                @if ($emailsQueued)
                     <p>En breve le enviaremos un mail de confirmacion del pedido.</p>
                 @elseif ($processingStatus === 'existing' || $emailStatus === 'skipped_existing_cart')
                     <p>Este resultado corresponde a un pedido ya procesado, por lo que no se genero un nuevo envio de correo.</p>
@@ -189,10 +179,10 @@
     <div class="container">
         <div class="row">
             <div class="col text-center">
-                <a href="lagranjavilla.com" class="btn btn-warning color">
+                <a href="https://lagranjavilla.com" class="btn btn-warning color">
                     {{ $approved ? 'Finalizar' : 'Regresar' }}
                 </a>
-            </div>  
+            </div>
         </div>
     </div>
 
