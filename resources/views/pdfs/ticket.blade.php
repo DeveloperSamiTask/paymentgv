@@ -22,7 +22,7 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
         font-size: 12px;
     }
     .terms {
-    font-size: 7px;
+    font-size: 8px;
     line-height: 1.05;
 }
     .cuadro {
